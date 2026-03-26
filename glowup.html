@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Glow Up Masculino Premium</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+color:#fff;
+margin:0;
+overflow-x:hidden;
+}
+
+header{
+text-align:center;
+padding:30px;
+}
+
+header h1{
+margin:0;
+font-size:32px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(12px);
+padding:25px;
+margin-bottom:20px;
+border-radius:12px;
+animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+input, textarea, select{
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:15px;
+border-radius:8px;
+border:none;
+background:#111;
+color:#fff;
+}
+
+button{
+background:linear-gradient(to right,#00c6ff,#0072ff);
+border:none;
+padding:12px 20px;
+border-radius:8px;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+opacity:0.9;
+}
+
+.hidden{
+display:none;
+}
+
+/* PROGRESS BAR */
+.progress{
+width:100%;
+height:8px;
+background:#222;
+border-radius:10px;
+margin-bottom:15px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+width:0%;
+background:linear-gradient(to right,#00c6ff,#0072ff);
+transition:0.4s;
+}
+
+.metodo{
+display:none;
+text-align:center;
+}
+
+.metodo img{
+width:100%;
+max-width:420px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+.contador{
+margin-bottom:10px;
+opacity:0.8;
+}
+
+footer{
+text-align:center;
+padding:20px;
+opacity:0.7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>Glow Up Masculino</h1>
+<p>Versão Premium</p>
+</header>
+
+<div class="container">
+
+<!-- CADASTRO -->
+<div class="card" id="cadastro">
+
+<h2>Cadastro</h2>
+
+<input id="nome" placeholder="Nome completo">
+<input id="nascimento" type="date">
+<input id="pais" placeholder="País">
+<input id="email" placeholder="Email">
+
+<select id="nivel">
+<option value="">Teu nível atual</option>
+<option>Iniciante</option>
+<option>Intermediário</option>
+<option>Avançado</option>
+</select>
+
+<button onclick="entrar()">Continuar</button>
+
+</div>
+
+<!-- PERGUNTAS -->
+<div class="card hidden" id="perguntas">
+
+<h2>Perguntas rápidas</h2>
+
+<p>1. Qual hábito mais te atrasa hoje?</p>
+<textarea id="p1"></textarea>
+
+<p>2. Se fosses disciplinado por 6 meses, o que mudaria?</p>
+<textarea id="p2"></textarea>
+
+<button onclick="mostrarMetodos()">Desbloquear Métodos</button>
+
+</div>
+
+<!-- MÉTODOS -->
+<div class="card hidden" id="manual">
+
+<div class="progress">
+<div class="progress-bar" id="barra"></div>
+</div>
+
+<div class="contador" id="contador">Método 1 de 8</div>
+
+<div class="metodo" id="m0">
+<img src="https://source.unsplash.com/400x300/?mens-hair">
+<h3>Corte de cabelo</h3>
+<p>Escolher o corte certo muda totalmente tua imagem.</p>
+</div>
+
+<div class="metodo" id="m1">
+<img src="https://source.unsplash.com/400x300/?skincare,man">
+<h3>Skincare</h3>
+<p>Pele limpa = aparência mais saudável.</p>
+</div>
+
+<div class="metodo" id="m2">
+<img src="https://source.unsplash.com/400x300/?gym">
+<h3>Treino</h3>
+<p>Corpo forte = confiança alta.</p>
+</div>
+
+<div class="metodo" id="m3">
+<img src="https://source.unsplash.com/400x300/?mens-fashion">
+<h3>Estilo</h3>
+<p>Roupas certas elevam teu nível.</p>
+</div>
+
+<div class="metodo" id="m4">
+<img src="https://source.unsplash.com/400x300/?posture">
+<h3>Postura</h3>
+<p>Postura transmite poder.</p>
+</div>
+
+<div class="metodo" id="m5">
+<img src="https://source.unsplash.com/400x300/?focus">
+<h3>Mentalidade</h3>
+<p>Disciplina é tudo.</p>
+</div>
+
+<div class="metodo" id="m6">
+<img src="https://source.unsplash.com/400x300/?grooming">
+<h3>Higiene</h3>
+<p>Detalhes importam.</p>
+</div>
+
+<div class="metodo" id="m7">
+<img src="https://source.unsplash.com/400x300/?confidence">
+<h3>Comunicação</h3>
+<p>Saber falar te destaca.</p>
+</div>
+
+<button onclick="proximo()">Ver próximo</button>
+
+</div>
+
+</div>
+
+<footer>
+Glow Up System
+</footer>
+
+<script>
+
+let atual = 0
+
+function entrar(){
+
+let nome = document.getElementById("nome").value
+let email = document.getElementById("email").value
+
+if(nome.length < 3){
+alert("Nome inválido")
+return
+}
+
+if(!email.includes("@")){
+alert("Email inválido")
+return
+}
+
+document.getElementById("cadastro").classList.add("hidden")
+document.getElementById("perguntas").classList.remove("hidden")
+
+}
+
+function mostrarMetodos(){
+
+let p1 = document.getElementById("p1").value
+let p2 = document.getElementById("p2").value
+
+if(p1.length < 5 || p2.length < 5){
+alert("Responde melhor às perguntas")
+return
+}
+
+document.getElementById("perguntas").classList.add("hidden")
+document.getElementById("manual").classList.remove("hidden")
+
+mostrarAtual()
+
+}
+
+function mostrarAtual(){
+
+let metodos = document.querySelectorAll(".metodo")
+metodos.forEach(m => m.style.display="none")
+
+metodos[atual].style.display="block"
+
+document.getElementById("contador").innerText =
+"Método " + (atual+1) + " de 8"
+
+document.getElementById("barra").style.width =
+((atual+1)/8)*100 + "%"
+
+}
+
+function proximo(){
+
+atual++
+
+if(atual < 8){
+mostrarAtual()
+}else{
+alert("🔥 Glow up completo! Agora é só aplicar.")
+}
+
+}
+
+</script>
+
+</body>
+</html>
